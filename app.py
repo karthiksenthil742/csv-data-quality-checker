@@ -1,9 +1,7 @@
-import os
 import io
 import zipfile
 
-from flask import Flask, request, jsonify, send_file, send_from_directory
-
+from flask import Flask, request, jsonify, send_file
 import data_quality
 
 app = Flask(__name__)
@@ -153,29 +151,6 @@ def clean():
         return jsonify({
             "error": "Unable to clean the uploaded dataset."
         }), 500
-
-# ==========================================
-# 5. FRONTEND FILES
-# ==========================================
-
-PUBLIC_DIR = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "public"
-)
-
-@app.route("/")
-def home():
-    return send_from_directory(PUBLIC_DIR, "index.html")
-
-
-@app.route("/style.css")
-def stylesheet():
-    return send_from_directory(PUBLIC_DIR, "style.css")
-
-
-@app.route("/script.js")
-def javascript():
-    return send_from_directory(PUBLIC_DIR, "script.js")
 
 
 # ==========================================

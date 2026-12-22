@@ -1,8 +1,8 @@
-
-from flask import Flask, request, jsonify, send_file
-import pandas as pd
+import os
 import io
 import zipfile
+
+from flask import Flask, request, jsonify, send_file, send_from_directory
 
 import data_quality
 
@@ -154,29 +154,37 @@ def clean():
             "error": "Unable to clean the uploaded dataset."
         }), 500
 
+# ==========================================
+# 5. FRONTEND FILES
+# ==========================================
+
+PUBLIC_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "public"
+)
+
+@app.route("/")
+def home():
+    return send_from_directory(PUBLIC_DIR, "index.html")
+
+
+@app.route("/style.css")
+def stylesheet():
+    return send_from_directory(PUBLIC_DIR, "style.css")
+
+
+@app.route("/script.js")
+def javascript():
+    return send_from_directory(PUBLIC_DIR, "script.js")
+
 
 # ==========================================
-# 5. APPLICATION ENTRY POINT
+# 6. APPLICATION ENTRY POINT
 # ==========================================
 
 if __name__ == "__main__":
-
     app.run(
         host="0.0.0.0",
         port=5000,
         debug=False
     )
-
-from flask import send_from_directory
-
-@app.route("/")
-def home():
-    return send_from_directory(".", "index.html")
-
-@app.route("/style.css")
-def stylesheet():
-    return send_from_directory(".", "style.css")
-
-@app.route("/script.js")
-def javascript():
-    return send_from_directory(".", "script.js")

@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataCheck | CSV Quality Analyzer</title>
 
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">D</span>
+        <span>DataCheck</span>
+    </div>
+    <span class="header-label">DATA QUALITY ANALYZER</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">DATA QUALITY WORKSPACE</p>
+        <h1>Understand your data.<br><span>Improve its quality.</span></h1>
+        <p class="subtitle">
+            Upload your dataset and automatically discover data quality issues.
+        </p>
+    </section>
+
+    <section class="upload-card">
+        <div class="section-heading">
+            <h2>Upload Dataset</h2>
+            <span class="muted">CSV or ZIP files</span>
+        </div>
+
+        <label for="fileInput" class="drop-zone" id="dropZone">
+            <div class="upload-icon">↑</div>
+            <h3>Drop your dataset here</h3>
+            <p>or <span>browse files</span> from your device</p>
+            <small>Maximum upload size: 4 MB</small>
+        </label>
+
+        <input type="file" id="fileInput" accept=".csv,.zip" hidden>
+
+        <div id="fileInfo" class="file-info hidden"></div>
+
+        <div id="zipSelection" class="hidden">
+            <label for="csvSelect">Choose a CSV inside your ZIP</label>
+            <select id="csvSelect"></select>
+        </div>
+
+        <button id="analyzeBtn" class="primary-btn" disabled>
+            Analyze Dataset →
+        </button>
+
+        <p id="status" class="status"></p>
+    </section>
+
+    <section id="results" class="hidden">
+
+        <div class="results-heading">
+            <div>
+                <p class="eyebrow">ANALYSIS RESULTS</p>
+                <h2>Dataset Overview</h2>
+            </div>
+            <button id="cleanBtn" class="secondary-btn">
+                Clean Dataset ↓
+            </button>
+        </div>
+
+        <div class="score-card">
+            <div>
+                <p class="muted">DATA QUALITY SCORE</p>
+                <h2 id="qualityScore">--</h2>
+                <span id="qualityGrade">Awaiting analysis</span>
+            </div>
+            <div class="score-description">
+                Initial score based on missing values,
+                duplicate records and numerical outliers.
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <p>Total Rows</p>
+                <h3 id="totalRows">--</h3>
+            </div>
+            <div class="kpi-card">
+                <p>Total Columns</p>
+                <h3 id="totalColumns">--</h3>
+            </div>
+            <div class="kpi-card">
+                <p>Missing Values</p>
+                <h3 id="missingCount">--</h3>
+            </div>
+            <div class="kpi-card">
+                <p>Duplicate Rows</p>
+                <h3 id="duplicateCount">--</h3>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+            <div class="panel">
+                <h3>Missing Value Analysis</h3>
+                <div id="missingChart"></div>
+            </div>
+            <div class="panel">
+                <h3>Duplicate Distribution</h3>
+                <div id="duplicateChart"></div>
+            </div>
+            <div class="panel full-panel">
+                <h3>Numerical Outlier Analysis</h3>
+                <div id="outlierChart"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Column Information</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Unique Values</th>
+                            <th>Missing Values</th>
+                        </tr>
+                    </thead>
+                    <tbody id="columnTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <p id="cleanStatus" class="status"></p>
+
+    </section>
+
+    <footer>
+        DataCheck · CSV Data Quality Analyzer
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
